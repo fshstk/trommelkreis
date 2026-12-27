@@ -137,13 +137,6 @@ class AudioFile(SlugIncluded):
     def slug_basename(self):
         return self.name
 
-    @property
-    def duration(self):
-        try:
-            return self.data.duration
-        except FileNotFoundError:
-            return 0
-
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
 

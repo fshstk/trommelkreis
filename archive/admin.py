@@ -49,14 +49,11 @@ class ArtistAdmin(admin.ModelAdmin):
 @admin.register(AudioFile)
 class AudioFileAdmin(admin.ModelAdmin):
     date_hierarchy = "session__date"
-    list_display = ("date", "challenge", "filename", "artist", "duration")
+    list_display = ("date", "challenge", "filename", "artist")
     list_display_links = ("filename",)
     # list_filter = ("artist",)
     search_fields = ["name", "session__challenge__name", "artist__name"]
     prepopulated_fields = {"slug": ("name",)}
-
-    def duration(self, obj):
-        return "{:02d}:{:02d}".format(obj.duration // 60, obj.duration % 60)
 
     def challenge(self, obj):
         return obj.session.challenge

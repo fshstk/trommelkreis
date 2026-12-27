@@ -22,7 +22,8 @@ def sessions_single(request, slug):
         "tracks": [{
             "name": track.name,
             "artist": track.artist.name if track.artist else "",
-            "duration": "{:02d}:{:02d}".format(track.duration // 60, track.duration % 60),
+            # Keep the legacy placeholder for clients such as trommelbot.
+            "duration": "00:00",
             "sessionSubsection": track.session_subsection,
             "url": track.url,
         } for track in session.files],
