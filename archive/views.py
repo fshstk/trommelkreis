@@ -36,9 +36,17 @@ def sessions(request):
 
 @require_safe
 def single_session(request, slug):
-    session = get_object_or_404(Session, slug=slug)
+    session = get_object_or_404(Session.objects.select_related("challenge"), slug=slug)
+    # Match the archive listing: only sessions with tracks are public there.
+    related_sessions = (
+        session.challenge.sessions.exclude(pk=session.pk)
+        .annotate(num_tracks=Count("tracks"))
+        .filter(num_tracks__gt=0)
+        .order_by("-date", "-pk")
+    )
     return render(request, "archive/sessions_single.html", {
         "session": session,
+        "related_sessions": related_sessions,
         "files": [{
             "name": file.name,
             "slug": file.slug,
