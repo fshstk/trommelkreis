@@ -11,3 +11,5 @@ class ChallengeForm(forms.ModelForm):
         model = Challenge
         fields = "__all__"
 
+    class Media:
+        css = {"all": ("archive/css/challenge_admin.css",)}
