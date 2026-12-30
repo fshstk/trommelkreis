@@ -10,7 +10,7 @@ def sessions_single(request, slug):
     try:
         session = Session.objects.get(slug=slug)
     except Session.DoesNotExist:
-        return HttpResponse(f"Session '{session}' not found", status=404)
+        return HttpResponse(f"Session '{slug}' not found", status=404, content_type="text/plain")
 
     return JsonResponse({
         "date": session.date.strftime("%Y-%m-%d"),
